@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caroline Sleigh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Miss+Fajardose&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Caroline Sleigh</a>
+    <nav class="nav">
+      <a href="paintings.html">paintings</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Featured painting">
+      <div class="crop">
+        <img src="../assets/paintings/lemons.jpg" srcset="../assets/paintings/lemons.jpg 2000w, ../assets/paintings/lemons-hero.jpg 3200w" sizes="100vw" alt="Still life painting of lemons beside a blue and white bowl">
+      </div>
+    </section>
+
+    <section class="spotlight" id="paintings">
+      <img class="crochet" src="../assets/crochet.png" alt="" aria-hidden="true">
+      <h2>Spotlight paintings</h2>
+      <!-- Filled from js/artworks.js (paintings marked spotlight: true) -->
+      <ul class="gallery" id="spotlight"></ul>
+    </section>
+  </main>
+
+  <script src="../js/artworks.js"></script>
+  <script>
+    document.getElementById('spotlight').innerHTML = artworks
+      .filter(a => a.spotlight)
+      .sort((a, b) => a.spotlight - b.spotlight)
+      .map(a => `<li><a class="thumb" href="painting.html?p=${a.id}"><img src="../${a.image}" alt="${a.title}"></a></li>`)
+      .join('');
+  </script>
+</body>
+</html>

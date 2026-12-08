@@ -1,25 +1,31 @@
-# Art Portfolio
+# Caroline Sleigh: paintings
 
-A simple portfolio site for paintings and ceramics. Plain HTML, CSS and JavaScript, with no build step.
+A demo portfolio site for Caroline Sleigh's paintings. Plain HTML, CSS and JavaScript, with no build step.
+
+Live at https://goodwia2.github.io/carolines-website/
 
 ## Preview it
 Double-click `index.html` to open it in your browser.
 
-## Add or change artwork
-1. Put the photo in `images/`. A JPG about 1600px on the long edge works well.
-2. Open `js/artworks.js`, copy one of the blocks, and update the title, type, image and details.
-3. Delete the placeholder `.svg` images and their entries once real photos are in.
+## Add or change a painting
+1. Put the photo in `assets/paintings/`. A JPG about 2000px on the long edge works well.
+2. Open `js/artworks.js`, copy one of the blocks, and update the details (title, price, season, date painted, and so on). The notes at the top of that file explain each field.
+3. Mark a painting `sold: true` to move it to the Archive.
 
-## Edit text
-- Name, intro, About and Contact: `index.html` (search for "Artist Name")
-- Colours and fonts: the top of `css/style.css`
+Every page reads from `js/artworks.js`, so that's the only file to edit.
 
-## Put it online (free)
-- **Netlify:** go to app.netlify.com/drop and drag this whole folder onto the page.
-- Add a custom domain later in the Netlify settings.
+## Pages
+- `index.html`: home
+- `paintings.html`: the collection, with Spotlight / For sale / Archive filters
+- `painting.html?p=<id>`: a single painting
+- `about.html`, `contact.html`
+- `v1/`: the first version of the site, kept for reference
+- `v2/`: old links that now forward to the main pages
 
-## Later: selling work
-Options, from simplest to most involved:
-- Add a "Buy" link on each piece to a Stripe Payment Link or a Big Cartel / Etsy listing
-- Embed a Shopify Buy Button
-- Move to a full shop platform such as Shopify or Squarespace Commerce
+## Fonts
+- Logo: Hey Pencil, cut down to the letters in "Caroline Sleigh" (`assets/fonts/`). It has a personal-use licence only, so buy a commercial licence from fontherapy.com before the site sells anything.
+- Headings and text: Alte Haas Grotesk if installed, otherwise Helvetica.
+- Add `?fonts` to any page address to try other heading and logo fonts. Only you see the picker.
+
+## Enquiry form
+The enquiry form only shows a thank-you message; it doesn't send anything yet. Connect it to a form service such as Formspree before relying on it.

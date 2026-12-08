@@ -1,3 +1,12 @@
+/* Logo font: Hey Pencil (Typecoconut), cut down to just the letters in
+   "Caroline Sleigh". Personal-use licence; buy a commercial licence from
+   fontherapy.com before the site is used to sell anything. */
+@font-face {
+  font-family: "Hey Pencil Logo";
+  src: url(assets/fonts/hey-pencil-logo.woff2) format("woff2");
+  font-display: block;
+}
+
 /* Caroline Sleigh: redesigned version.
    Same palette, logo font and painting data as the original site, with a
    more editorial, gallery-style layout. */
@@ -18,9 +27,9 @@
   --pad: clamp(20px, 4vw, 64px);
   --header: 84px;
   /* Logo ("Caroline Sleigh" top left). Change these to switch the logo font */
-  --logo-font: var(--script);
+  --logo-font: "Hey Pencil Logo", var(--script);
   --logo-base: 52px;
-  --logo-scale: 1;
+  --logo-scale: .82;
   --logo-weight: 400;
   --logo-tracking: 0;
   --logo-case: none;

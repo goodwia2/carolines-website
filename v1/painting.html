@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caroline Sleigh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Miss+Fajardose&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cream">
+  <header class="site-header">
+    <a class="logo" href="index.html">Caroline Sleigh</a>
+    <nav class="nav">
+      <a href="paintings.html">paintings</a>
+      <a href="index.html#about">about</a>
+      <a href="index.html#contact">contact</a>
+    </nav>
+  </header>
+
+  <!-- Filled from js/artworks.js using ?p=<id> in the address -->
+  <main class="artwork" id="artwork"></main>
+
+  <section class="more">
+    <h2>More by Caroline Sleigh</h2>
+    <ul class="more__row" id="more"></ul>
+  </section>
+
+  <footer class="site-footer">
+    <span>Caroline Sleigh</span>
+    <a id="instagram" href="#">@carolinesleighpaintings</a>
+    <span>carolinesleigh.com</span>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Full size painting">
+    <img src="" alt="">
+  </dialog>
+
+  <script src="../js/artworks.js"></script>
+  <script>
+    document.getElementById('instagram').href = INSTAGRAM;
+
+    const id = new URLSearchParams(location.search).get('p');
+    const i = Math.max(0, artworks.findIndex(a => a.id === id));
+    const art = artworks[i];
+    const prev = artworks[(i - 1 + artworks.length) % artworks.length];
+    const next = artworks[(i + 1) % artworks.length];
+
+    const inches = cm => (cm / 2.54).toFixed(1).replace(/\.0$/, '');
+    const size = art.width && art.height
+      ? `${art.height} × ${art.width} cm | ${inches(art.height)} × ${inches(art.width)} in`
+      : '';
+
+    const enquire = CONTACT_EMAIL
+      ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Enquiry: ${art.title}`)}`
+      : INSTAGRAM;
+
+    document.title = `${art.title} · Caroline Sleigh`;
+    document.getElementById('artwork').innerHTML = `
+      <figure class="artwork__media">
+        <button class="artwork__zoom" aria-label="View full size">
+          <img src="../${art.image}" alt="${art.title} by ${ARTIST}">
+        </button>
+        <nav class="pager" aria-label="Paintings">
+          <a href="painting.html?p=${prev.id}" aria-label="Previous painting: ${prev.title}">‹</a>
+          <span>${i + 1} of ${artworks.length}</span>
+          <a href="painting.html?p=${next.id}" aria-label="Next painting: ${next.title}">›</a>
+        </nav>
+      </figure>
+
+      <aside class="artwork__info">
+        <a class="artwork__artist" href="paintings.html">${ARTIST}</a>
+        <h1 class="artwork__title"><em>${art.title}</em>${art.year ? `, ${art.year}` : ''}</h1>
+        ${art.medium ? `<p class="artwork__meta">${art.medium}</p>` : ''}
+        ${size ? `<p class="artwork__meta">${size}</p>` : ''}
+        <p class="artwork__meta">Original painting</p>
+        <hr>
+        ${art.sold
+          ? `<p class="artwork__price">Sold</p>
+             <a class="button" href="${enquire}" target="_blank" rel="noopener">Enquire about similar work</a>`
+          : `<p class="artwork__price">$${art.price.toLocaleString('en-AU')} AUD</p>
+             <a class="button" href="${enquire}" target="_blank" rel="noopener">Enquire to purchase</a>`}
+        <a class="button button--ghost" href="paintings.html">Back to all paintings</a>
+      </aside>`;
+
+    document.getElementById('more').innerHTML = artworks
+      .filter(a => a !== art)
+      .map(a => `
+        <li>
+          <a class="thumb" href="painting.html?p=${a.id}">
+            <img src="../${a.image}" alt="${a.title}" loading="lazy">
+          </a>
+          <p>${a.title}${a.sold ? ' · Sold' : ''}</p>
+        </li>`).join('');
+
+    // Click the painting to see it full size; click anywhere or press Esc to close
+    const box = document.querySelector('.lightbox');
+    box.querySelector('img').src = '../' + art.image;
+    box.querySelector('img').alt = art.title;
+    document.querySelector('.artwork__zoom').addEventListener('click', () => box.showModal());
+    box.addEventListener('click', () => box.close());
+
+    document.addEventListener('keydown', e => {
+      if (box.open) return;
+      if (e.key === 'ArrowLeft') location.href = `painting.html?p=${prev.id}`;
+      if (e.key === 'ArrowRight') location.href = `painting.html?p=${next.id}`;
+    });
+  </script>
+</body>
+</html>

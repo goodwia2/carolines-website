@@ -3,44 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caroline Sleigh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Miss+Fajardose&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <title>Caroline Sleigh · Original paintings</title>
+  <meta name="description" content="Original still life and landscape paintings by Caroline Sleigh.">
+  <link rel="preload" href="assets/fonts/hey-pencil-logo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="header header--clear">
     <a class="logo" href="index.html">Caroline Sleigh</a>
     <nav class="nav">
-      <a href="paintings.html">paintings</a>
-      <a href="#about">about</a>
-      <a href="#contact">contact</a>
+      <a href="paintings.html">Paintings</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero" aria-label="Featured painting">
-      <div class="crop">
-        <img src="assets/paintings/lemons.jpg" srcset="assets/paintings/lemons.jpg 2000w, assets/paintings/lemons-hero.jpg 3200w" sizes="100vw" alt="Still life painting of lemons beside a blue and white bowl">
-      </div>
+  <main>
+    <section class="hero">
+      <img src="assets/paintings/lemons.jpg" srcset="assets/paintings/lemons.jpg 2000w, assets/paintings/lemons-hero.jpg 3200w" sizes="100vw" alt="Lemons, a still life by Caroline Sleigh">
+      <a class="hero__caption" id="hero-caption" href="painting.html?p=lemons"></a>
     </section>
 
-    <section class="spotlight" id="paintings">
-      <img class="crochet" src="assets/crochet.png" alt="" aria-hidden="true">
-      <h2>Spotlight paintings</h2>
-      <!-- Filled from js/artworks.js (paintings marked spotlight: true) -->
-      <ul class="gallery" id="spotlight"></ul>
+    <section class="intro" id="about">
+      <img class="crochet" src="assets/crochet-blue.svg" alt="" aria-hidden="true">
+      <p class="eyebrow reveal">Original paintings</p>
+      <h1 class="reveal">Bright, joyful still lifes and landscapes by Caroline Sleigh.</h1>
+      <a class="link-arrow reveal" href="paintings.html">See the collection <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="section">
+      <div class="section__head reveal">
+        <h2>Spotlight paintings</h2>
+        <a class="link-arrow" href="paintings.html">All paintings <span aria-hidden="true">→</span></a>
+      </div>
+      <!-- Paintings marked spotlight: 1, 2, 3 in js/artworks.js -->
+      <div class="spotlight-grid" id="spotlight"></div>
+    </section>
+
+    <section class="enquire reveal" id="contact">
+      <div>
+        <h2>Interested in a painting?</h2>
+        <p>Get in touch to ask about a piece, arrange a viewing or talk about a commission.</p>
+      </div>
+      <a class="button" href="contact.html" data-enquire>Enquire <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
+  <footer class="footer">
+    <div class="footer__row">
+      <a class="logo footer__logo" href="index.html">Caroline Sleigh</a>
+      <nav>
+        <a href="paintings.html">Paintings</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a data-instagram target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <span>© <span data-year></span> Caroline Sleigh</span>
+    </div>
+  </footer>
+
   <script src="js/artworks.js"></script>
+  <script src="site.js"></script>
   <script>
+    const lemons = artworks.find(a => a.id === 'lemons');
+    document.getElementById('hero-caption').innerHTML =
+      `<strong>${lemons.title}</strong><span>${price(lemons)}</span><span aria-hidden="true">→</span>`;
+
     document.getElementById('spotlight').innerHTML = artworks
       .filter(a => a.spotlight)
       .sort((a, b) => a.spotlight - b.spotlight)
-      .map(a => `<li><a class="thumb" href="painting.html?p=${a.id}"><img src="${a.image}" alt="${a.title}"></a></li>`)
+      .map(a => `<div class="reveal">${card(a)}</div>`)
       .join('');
+
+    reveal();
   </script>
 </body>
 </html>

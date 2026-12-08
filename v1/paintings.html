@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paintings · Caroline Sleigh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Miss+Fajardose&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cream">
+  <header class="site-header">
+    <a class="logo" href="index.html">Caroline Sleigh</a>
+    <nav class="nav">
+      <a href="paintings.html">paintings</a>
+      <a href="index.html#about">about</a>
+      <a href="index.html#contact">contact</a>
+    </nav>
+  </header>
+
+  <main class="collection">
+    <ul class="filters" aria-label="Show">
+      <li><button data-filter="spotlight">Spotlight paintings</button></li>
+      <li><button data-filter="for-sale">For Sale</button></li>
+      <li><button data-filter="archive">Archive</button></li>
+    </ul>
+
+    <div class="grid-wrap">
+      <img class="crochet" src="../assets/crochet-cream.png" alt="" aria-hidden="true">
+      <!-- Filled from js/artworks.js -->
+      <ul class="grid" id="grid"></ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Caroline Sleigh</span>
+    <a id="instagram" href="#">@carolinesleighpaintings</a>
+    <span>carolinesleigh.com</span>
+  </footer>
+
+  <script src="../js/artworks.js"></script>
+  <script>
+    const grid = document.getElementById('grid');
+    const buttons = document.querySelectorAll('.filters button');
+    document.getElementById('instagram').href = INSTAGRAM;
+
+    const filters = {
+      'spotlight': a => a.spotlight,
+      'for-sale': a => !a.sold,
+      'archive': a => a.sold,
+    };
+
+    // The filter lives in the address (paintings.html#for-sale) so it can be linked to.
+    // Clicking the active filter again shows everything.
+    function render() {
+      const filter = location.hash.slice(1);
+      const shown = artworks.filter(filters[filter] || (() => true));
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
+      grid.innerHTML = shown.length
+        ? shown.map(a => `
+            <li>
+              <a class="thumb" href="painting.html?p=${a.id}">
+                <img src="../${a.image}" alt="${a.title}" loading="lazy">
+              </a>
+              ${a.sold ? '<span class="sold-tag">Sold</span>' : ''}
+            </li>`).join('')
+        : '<li class="empty">Nothing here yet.</li>';
+    }
+
+    buttons.forEach(b => b.addEventListener('click', () => {
+      const next = location.hash.slice(1) === b.dataset.filter ? '' : b.dataset.filter;
+      history.replaceState(null, '', next ? '#' + next : location.pathname);
+      render();
+    }));
+
+    window.addEventListener('hashchange', render);
+    render();
+  </script>
+</body>
+</html>

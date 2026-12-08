@@ -1,8 +1,8 @@
-// Shared bits for the redesigned pages. Painting details come from ../js/artworks.js.
+// Shared bits for every page. Painting details come from js/artworks.js.
 
 document.documentElement.classList.add('js');
 
-const img = a => '../' + a.image;
+const img = a => a.image;
 
 const inches = cm => (cm / 2.54).toFixed(1).replace(/\.0$/, '');
 
@@ -204,7 +204,8 @@ const fontGroups = [
     key: 'logoFont',
     // scale evens out how big each font looks at the same size
     options: [
-      { name: 'Miss Fajardose', css: 'var(--script)', scale: 1 },
+      { name: 'Hey Pencil', css: '"Hey Pencil Logo", cursive', scale: .82 },
+      { name: 'Miss Fajardose', css: 'var(--script)', google: 'Miss+Fajardose', scale: 1 },
       { name: 'Pinyon Script', css: '"Pinyon Script", cursive', google: 'Pinyon+Script', scale: .62 },
       { name: 'Great Vibes', css: '"Great Vibes", cursive', google: 'Great+Vibes', scale: .66 },
       { name: 'Italianno', css: '"Italianno", cursive', google: 'Italianno', scale: .9 },
@@ -214,7 +215,6 @@ const fontGroups = [
       { name: 'Spaced capitals', css: 'var(--sans)', scale: .34, weight: 700, tracking: '.28em', caps: true },
       // Your fonts: only on your Mac (v2/local-fonts.css), not licensed for the live site
       { name: 'American Scribe', css: '"American Scribe", cursive', scale: .86, local: true },
-      { name: 'Hey Pencil', css: '"Hey Pencil", cursive', scale: .76, local: true },
       { name: 'Modern Prestige', css: '"Modern Prestige", cursive', scale: .7, local: true },
       { name: 'Herencia', css: '"Herencia", cursive', scale: .84, local: true },
     ],
