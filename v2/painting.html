@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caroline Sleigh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Miss+Fajardose&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">Caroline Sleigh</a>
+    <nav class="nav">
+      <a href="paintings.html" aria-current="page">Paintings</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Filled from js/artworks.js using ?p=<id> in the address -->
+  <main class="artwork" id="artwork"></main>
+
+  <section class="more">
+    <div class="section__head">
+      <h2>More by Caroline Sleigh</h2>
+      <a class="link-arrow" href="paintings.html">All paintings <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="rail" id="more"></ul>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__name">Caroline Sleigh</div>
+    <div class="footer__row">
+      <nav>
+        <a href="paintings.html">Paintings</a>
+        <a data-instagram target="_blank" rel="noopener">Instagram</a>
+        <a data-enquire target="_blank" rel="noopener">Contact</a>
+      </nav>
+      <span>© <span data-year></span> Caroline Sleigh</span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Full size painting">
+    <img src="" alt="">
+  </dialog>
+
+  <script src="../js/artworks.js"></script>
+  <script src="site.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('p');
+    const i = Math.max(0, artworks.findIndex(a => a.id === id));
+    const art = artworks[i];
+    const prev = artworks[(i - 1 + artworks.length) % artworks.length];
+    const next = artworks[(i + 1) % artworks.length];
+
+    const details = [
+      ['Medium', art.medium],
+      ['Size', size(art) && `${size(art)} · ${inches(art.height)} × ${inches(art.width)} in`],
+      ['Year', art.year],
+      ['Edition', 'Original, one of a kind'],
+    ].filter(([, value]) => value);
+
+    document.title = `${art.title} · Caroline Sleigh`;
+    document.getElementById('artwork').innerHTML = `
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="paintings.html">Paintings</a><span aria-hidden="true">/</span><span>${art.title}</span>
+      </nav>
+
+      <div>
+        <figure class="stage">
+          <button aria-label="View full size"><img src="${img(art)}" alt="${art.title} by ${ARTIST}"></button>
+        </figure>
+        <div class="stage-bar">
+          <span>Click the painting to view full size</span>
+          <nav aria-label="Paintings">
+            <a class="icon-btn" href="painting.html?p=${prev.id}" aria-label="Previous painting: ${prev.title}">←</a>
+            <span>${i + 1} / ${artworks.length}</span>
+            <a class="icon-btn" href="painting.html?p=${next.id}" aria-label="Next painting: ${next.title}">→</a>
+          </nav>
+        </div>
+      </div>
+
+      <aside class="info">
+        <a class="info__artist" href="paintings.html">${ARTIST}</a>
+        <h1>${art.title}</h1>
+        ${art.year ? `<p class="info__year">${art.year}</p>` : ''}
+
+        <dl class="details">
+          ${details.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+        </dl>
+
+        ${art.sold
+          ? `<p class="price">Sold</p>
+             <a class="button" href="${enquireLink(art)}" target="_blank" rel="noopener">Ask about similar work</a>`
+          : `<p class="price">$${art.price.toLocaleString('en-AU')} <small>AUD</small></p>
+             <a class="button" href="${enquireLink(art)}" target="_blank" rel="noopener">Enquire to purchase</a>`}
+        <a class="button button--ghost" href="paintings.html">Back to all paintings</a>
+      </aside>`;
+
+    document.getElementById('more').innerHTML = artworks
+      .filter(a => a !== art)
+      .map(a => `<li>${card(a)}</li>`)
+      .join('');
+
+    // Click the painting to see it full size; click anywhere or press Esc to close
+    const box = document.querySelector('.lightbox');
+    box.querySelector('img').src = img(art);
+    box.querySelector('img').alt = art.title;
+    document.querySelector('.stage button').addEventListener('click', () => box.showModal());
+    box.addEventListener('click', () => box.close());
+
+    document.addEventListener('keydown', e => {
+      if (box.open) return;
+      if (e.key === 'ArrowLeft') location.href = `painting.html?p=${prev.id}`;
+      if (e.key === 'ArrowRight') location.href = `painting.html?p=${next.id}`;
+    });
+  </script>
+</body>
+</html>

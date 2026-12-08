@@ -5,7 +5,6 @@
   --cream: #fffbe8;
   --blue: #00518a;
   --script: "Miss Fajardose", cursive;
-  --display: "Horizon", "Syncopate", sans-serif;
   /* Alte Haas Grotesk isn't on Google Fonts; Helvetica is the fallback until it's self-hosted */
   --sans: "Alte Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --gutter: 60px;
@@ -110,11 +109,10 @@ img { display: block; max-width: 100%; }
 .spotlight h2 {
   position: relative;
   margin: 0 0 84px;
-  font-family: var(--display);
+  font-family: var(--sans);
   font-weight: 700;
   font-size: 30px;
   line-height: normal;
-  text-transform: uppercase;
 }
 
 .gallery {
