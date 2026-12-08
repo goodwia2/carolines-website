@@ -11,6 +11,10 @@
   --script: "Miss Fajardose", cursive;
   /* Alte Haas Grotesk isn't on Google Fonts; Helvetica is the fallback until it's self-hosted */
   --sans: "Alte Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Big headings. Change these three to switch the heading font everywhere */
+  --heading: var(--sans);
+  --heading-weight: 700;
+  --heading-tracking: -.02em;
   --pad: clamp(20px, 4vw, 64px);
   --header: 84px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -519,11 +523,155 @@ h1, h2, h3, p { margin: 0; }
   list-style: none;
   margin: 0;
   padding: 0 0 20px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
+
+.rail::-webkit-scrollbar { display: none; }
+
+.rail-controls { display: flex; align-items: center; gap: 8px; }
+.rail-controls .link-arrow { margin-right: 16px; }
+
+button.icon-btn { background: none; font: inherit; cursor: pointer; }
 
 .rail li { flex: none; scroll-snap-align: start; }
 .rail .card__frame img { height: clamp(180px, 22vw, 300px); width: auto; }
+
+/* Headings all share one font (see --heading at the top) */
+.intro h1, .section__head h2, .enquire h2, .page-head h1, .info h1, .enquiry h2 {
+  font-family: var(--heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+}
+
+/* ---------- Enquiry form (slides in from the right) ---------- */
+.enquiry {
+  margin: 0 0 0 auto;
+  width: min(560px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: -20px 0 60px rgba(0, 30, 60, .18);
+}
+
+.enquiry[open] { animation: slide-in .45s var(--ease); }
+@keyframes slide-in { from { transform: translateX(40px); opacity: 0; } }
+.enquiry::backdrop { background: rgba(0, 30, 60, .35); backdrop-filter: blur(3px); }
+
+.enquiry__inner { padding: 28px clamp(20px, 4vw, 44px) 40px; }
+
+.enquiry__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.enquiry h2 { font-size: clamp(30px, 3vw, 40px); line-height: 1.05; }
+.enquiry__lede { margin: 10px 0 24px; color: var(--ink-soft); }
+
+.enquiry__piece {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 12px;
+  background: var(--paper);
+}
+.enquiry__piece img { width: 72px; height: 72px; object-fit: cover; }
+.enquiry__piece strong { display: block; font-size: 17px; }
+.enquiry__piece span { color: var(--ink-soft); font-size: 15px; }
+
+.form { display: grid; gap: 22px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.field { display: grid; gap: 8px; }
+.field > span, .form legend { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.field small { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(0, 81, 138, .12);
+}
+.field input:user-invalid { border-color: #b3261e; }
+
+.form fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 10px; }
+.form legend { margin-bottom: 10px; padding: 0; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { position: relative; }
+.choices input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.choices span {
+  display: block;
+  padding: 9px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.choices input:hover + span { border-color: var(--ink); }
+.choices input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.choices input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); }
+
+.form .button { width: 100%; }
+
+.enquiry__done { padding: 40px 0; }
+.enquiry__done h2 { margin-bottom: 14px; }
+.enquiry__done p { color: var(--ink-soft); margin-bottom: 28px; }
+.enquiry__done p a { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Heading font picker (only shows with ?fonts in the address) ---------- */
+.font-picker {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 100;
+  width: 250px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(0, 30, 60, .25);
+  font-size: 14px;
+}
+.font-picker p { margin-bottom: 8px; font-weight: 700; }
+.font-picker button {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font-size: 19px;
+  text-align: left;
+  cursor: pointer;
+}
+.font-picker button:hover { background: var(--paper); }
+.font-picker button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.font-picker small { display: block; margin-top: 8px; color: var(--ink-soft); }
 
 /* Full-size view */
 .lightbox {
@@ -574,6 +722,8 @@ h1, h2, h3, p { margin: 0; }
   .spotlight-grid > * { margin-top: 0 !important; }
   .section__head { flex-direction: column; align-items: start; }
   .enquire { grid-template-columns: 1fr; }
+  .form__row { grid-template-columns: 1fr; }
+  .rail-controls .icon-btn { display: none; }
   .masonry { column-gap: 14px; }
   .card__caption { flex-direction: column; gap: 2px; font-size: 13px; }
   .card__title { font-size: 15px; }

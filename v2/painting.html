@@ -25,7 +25,11 @@
   <section class="more">
     <div class="section__head">
       <h2>More by Caroline Sleigh</h2>
-      <a class="link-arrow" href="paintings.html">All paintings <span aria-hidden="true">→</span></a>
+      <div class="rail-controls">
+        <a class="link-arrow" href="paintings.html">All paintings <span aria-hidden="true">→</span></a>
+        <button class="icon-btn" data-rail="-1" aria-label="Scroll back">←</button>
+        <button class="icon-btn" data-rail="1" aria-label="Scroll forward">→</button>
+      </div>
     </div>
     <ul class="rail" id="more"></ul>
   </section>
@@ -36,7 +40,7 @@
       <nav>
         <a href="paintings.html">Paintings</a>
         <a data-instagram target="_blank" rel="noopener">Instagram</a>
-        <a data-enquire target="_blank" rel="noopener">Contact</a>
+        <a href="#contact" data-enquire>Contact</a>
       </nav>
       <span>© <span data-year></span> Caroline Sleigh</span>
     </div>
@@ -93,9 +97,9 @@
 
         ${art.sold
           ? `<p class="price">Sold</p>
-             <a class="button" href="${enquireLink(art)}" target="_blank" rel="noopener">Ask about similar work</a>`
+             <a class="button" href="${enquireLink(art)}" data-enquire="${art.id}">Ask about similar work</a>`
           : `<p class="price">$${art.price.toLocaleString('en-AU')} <small>AUD</small></p>
-             <a class="button" href="${enquireLink(art)}" target="_blank" rel="noopener">Enquire to purchase</a>`}
+             <a class="button" href="${enquireLink(art)}" data-enquire="${art.id}">Enquire to purchase</a>`}
         <a class="button button--ghost" href="paintings.html">Back to all paintings</a>
       </aside>`;
 
@@ -103,6 +107,11 @@
       .filter(a => a !== art)
       .map(a => `<li>${card(a)}</li>`)
       .join('');
+
+    // The row has no scrollbar, so the arrows (or swiping) move it along
+    const rail = document.getElementById('more');
+    document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () =>
+      rail.scrollBy({ left: b.dataset.rail * rail.clientWidth * .8, behavior: 'smooth' })));
 
     // Click the painting to see it full size; click anywhere or press Esc to close
     const box = document.querySelector('.lightbox');

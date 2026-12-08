@@ -75,6 +75,7 @@ const artworks = [
     medium: "",
     width: null, height: null,
     price: 700,
+    sold: true,
   },
   {
     id: "hydrangeas",

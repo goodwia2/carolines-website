@@ -354,7 +354,10 @@ img { display: block; max-width: 100%; }
   display: flex;
   gap: 32px;
   overflow-x: auto;
+  scrollbar-width: none;
 }
+
+.more__row::-webkit-scrollbar { display: none; }
 
 .more__row li { flex: none; }
 
