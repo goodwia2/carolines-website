@@ -17,6 +17,14 @@
   --heading-tracking: -.02em;
   --pad: clamp(20px, 4vw, 64px);
   --header: 84px;
+  /* Logo ("Caroline Sleigh" top left). Change these to switch the logo font */
+  --logo-font: var(--script);
+  --logo-base: 52px;
+  --logo-scale: 1;
+  --logo-weight: 400;
+  --logo-tracking: 0;
+  --logo-case: none;
+  --logo-style: normal;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -84,8 +92,13 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .logo {
-  font-family: var(--script);
-  font-size: 52px;
+  font-family: var(--logo-font);
+  font-size: calc(var(--logo-base) * var(--logo-scale));
+  font-weight: var(--logo-weight);
+  letter-spacing: var(--logo-tracking);
+  text-transform: var(--logo-case);
+  white-space: nowrap;
+  font-style: var(--logo-style);
   line-height: 1;
   padding-top: 8px;
 }
@@ -306,27 +319,18 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- Footer ---------- */
 .footer {
   position: relative;
-  overflow: hidden;
   margin-top: clamp(40px, 6vw, 80px);
-  padding: clamp(56px, 7vw, 96px) var(--pad) 32px;
+  padding: 28px var(--pad);
   background: var(--ink);
   color: var(--cream);
-}
-
-.footer__name {
-  font-family: var(--script);
-  font-size: clamp(72px, 13vw, 200px);
-  line-height: .9;
 }
 
 .footer__row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px 40px;
-  margin-top: clamp(32px, 5vw, 64px);
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 251, 232, .25);
+  gap: 16px 40px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .16em;
@@ -335,6 +339,7 @@ h1, h2, h3, p { margin: 0; }
 
 .footer__row nav { display: flex; flex-wrap: wrap; gap: 12px 32px; }
 .footer__row a:hover { opacity: .7; }
+.footer__row .footer__logo { font-size: calc(var(--logo-base) * .8 * var(--logo-scale)); letter-spacing: var(--logo-tracking); text-transform: var(--logo-case); font-weight: var(--logo-weight); padding-top: 4px; }
 
 /* ---------- Paintings page ---------- */
 .page-head {
@@ -382,7 +387,12 @@ h1, h2, h3, p { margin: 0; }
 .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
 .filters sup { margin-left: 4px; font-size: 11px; opacity: .7; }
 
-.collection { position: relative; padding: clamp(32px, 4vw, 56px) var(--pad) 40px; }
+.collection {
+  position: relative;
+  overflow: hidden;      /* keeps the crochet from spilling past the footer when only a few paintings show */
+  min-height: 70vh;
+  padding: clamp(32px, 4vw, 56px) var(--pad) 40px;
+}
 
 .collection .crochet {
   right: 0;
@@ -752,7 +762,10 @@ button.icon-btn { background: none; font: inherit; cursor: pointer; }
   box-shadow: 0 12px 40px rgba(0, 30, 60, .25);
   font-size: 14px;
 }
-.font-picker p { margin-bottom: 8px; font-weight: 700; }
+.font-picker { max-height: calc(100vh - 32px); overflow-y: auto; }
+.font-picker p { margin: 4px 0 8px; font-weight: 700; }
+.font-picker p + button { margin-top: 0; }
+.font-picker hr { margin: 12px 0; border: 0; border-top: 1px solid var(--line); }
 .font-picker button {
   display: block;
   width: 100%;
@@ -812,7 +825,7 @@ button.icon-btn { background: none; font: inherit; cursor: pointer; }
 
 @media (max-width: 700px) {
   :root { --header: 68px; }
-  .logo { font-size: 38px; }
+  :root { --logo-base: 38px; }
   .nav { gap: 16px; }
   .nav a { font-size: 11px; letter-spacing: .12em; }
   .hero__caption { right: 12px; bottom: 12px; padding: 10px 14px; gap: 12px; font-size: 13px; }

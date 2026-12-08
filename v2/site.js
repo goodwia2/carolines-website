@@ -176,44 +176,71 @@ document.addEventListener('click', e => {
   openEnquiry(artworks.find(a => a.id === trigger.dataset.enquire));
 });
 
-// ---------- Heading font picker ----------
-// Add ?fonts to the address to compare heading fonts. The choice is remembered in
-// this browser only; visitors always see the default set at the top of style.css.
-const headingFonts = [
-  { name: 'Alte Haas Grotesk', css: 'var(--sans)', weight: 700, tracking: '-.02em' },
-  { name: 'Fraunces', css: '"Fraunces", serif', weight: 600, tracking: '-.02em', google: 'Fraunces:opsz,wght@9..144,600' },
-  { name: 'Instrument Serif', css: '"Instrument Serif", serif', weight: 400, tracking: '-.01em', google: 'Instrument+Serif' },
-  { name: 'Playfair Display', css: '"Playfair Display", serif', weight: 600, tracking: '-.01em', google: 'Playfair+Display:wght@600' },
-  { name: 'Cormorant Garamond', css: '"Cormorant Garamond", serif', weight: 600, tracking: '-.01em', google: 'Cormorant+Garamond:wght@600' },
-  { name: 'DM Serif Display', css: '"DM Serif Display", serif', weight: 400, tracking: '-.01em', google: 'DM+Serif+Display' },
-  { name: 'Bricolage Grotesque', css: '"Bricolage Grotesque", sans-serif', weight: 700, tracking: '-.03em', google: 'Bricolage+Grotesque:opsz,wght@12..96,700' },
+// ---------- Font picker ----------
+// Add ?fonts to the address to compare heading and logo fonts. Choices are remembered in
+// this browser only; visitors always see the defaults set at the top of style.css.
+const fontGroups = [
+  {
+    title: 'Heading font',
+    key: 'headingFont',
+    options: [
+      { name: 'Alte Haas Grotesk', css: 'var(--sans)', vars: { '--heading-weight': 700, '--heading-tracking': '-.02em' } },
+      { name: 'Fraunces', css: '"Fraunces", serif', google: 'Fraunces:opsz,wght@9..144,600', vars: { '--heading-weight': 600, '--heading-tracking': '-.02em' } },
+      { name: 'Instrument Serif', css: '"Instrument Serif", serif', google: 'Instrument+Serif', vars: { '--heading-weight': 400, '--heading-tracking': '-.01em' } },
+      { name: 'Playfair Display', css: '"Playfair Display", serif', google: 'Playfair+Display:wght@600', vars: { '--heading-weight': 600, '--heading-tracking': '-.01em' } },
+      { name: 'Cormorant Garamond', css: '"Cormorant Garamond", serif', google: 'Cormorant+Garamond:wght@600', vars: { '--heading-weight': 600, '--heading-tracking': '-.01em' } },
+      { name: 'DM Serif Display', css: '"DM Serif Display", serif', google: 'DM+Serif+Display', vars: { '--heading-weight': 400, '--heading-tracking': '-.01em' } },
+      { name: 'Bricolage Grotesque', css: '"Bricolage Grotesque", sans-serif', google: 'Bricolage+Grotesque:opsz,wght@12..96,700', vars: { '--heading-weight': 700, '--heading-tracking': '-.03em' } },
+      { name: 'Gloock', css: '"Gloock", serif', google: 'Gloock', vars: { '--heading-weight': 400, '--heading-tracking': '-.01em' } },
+      { name: 'Young Serif', css: '"Young Serif", serif', google: 'Young+Serif', vars: { '--heading-weight': 400, '--heading-tracking': '-.02em' } },
+    ],
+    apply: f => ({ '--heading': f.css, ...f.vars }),
+  },
+  {
+    title: 'Logo font',
+    key: 'logoFont',
+    // scale evens out how big each font looks at the same size
+    options: [
+      { name: 'Miss Fajardose', css: 'var(--script)', scale: 1 },
+      { name: 'Pinyon Script', css: '"Pinyon Script", cursive', google: 'Pinyon+Script', scale: .62 },
+      { name: 'Great Vibes', css: '"Great Vibes", cursive', google: 'Great+Vibes', scale: .66 },
+      { name: 'Italianno', css: '"Italianno", cursive', google: 'Italianno', scale: .9 },
+      { name: 'Mrs Saint Delafield', css: '"Mrs Saint Delafield", cursive', google: 'Mrs+Saint+Delafield', scale: .88 },
+      { name: 'Cormorant italic', css: '"Cormorant Garamond", serif', google: 'Cormorant+Garamond:ital,wght@1,500', scale: .62, style: 'italic', weight: 500 },
+      { name: 'Fraunces italic', css: '"Fraunces", serif', google: 'Fraunces:ital,opsz,wght@1,9..144,400', scale: .54, style: 'italic' },
+      { name: 'Spaced capitals', css: 'var(--sans)', scale: .34, weight: 700, tracking: '.28em', caps: true },
+    ],
+    apply: f => ({
+      '--logo-font': f.css, '--logo-scale': f.scale, '--logo-weight': f.weight || 400,
+      '--logo-tracking': f.tracking || 0, '--logo-case': f.caps ? 'uppercase' : 'none', '--logo-style': f.style || 'normal',
+    }),
+  },
 ];
 
-function useHeadingFont(name) {
-  const f = headingFonts.find(f => f.name === name) || headingFonts[0];
-  if (f.google && !document.querySelector(`link[data-font="${f.name}"]`)) {
-    document.head.insertAdjacentHTML('beforeend',
-      `<link rel="stylesheet" data-font="${f.name}" href="https://fonts.googleapis.com/css2?family=${f.google}&display=swap">`);
-  }
-  const root = document.documentElement.style;
-  root.setProperty('--heading', f.css);
-  root.setProperty('--heading-weight', f.weight);
-  root.setProperty('--heading-tracking', f.tracking);
-  localStorage.setItem('headingFont', f.name);
-  document.querySelectorAll('.font-picker button').forEach(b => b.setAttribute('aria-pressed', b.dataset.font === f.name));
+function useFont(group, name) {
+  const f = group.options.find(f => f.name === name) || group.options[0];
+  Object.entries(group.apply(f)).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+  localStorage.setItem(group.key, f.name);
+  document.querySelectorAll(`.font-picker [data-group="${group.key}"]`).forEach(b =>
+    b.setAttribute('aria-pressed', b.dataset.font === f.name));
 }
 
 if (new URLSearchParams(location.search).has('fonts')) sessionStorage.setItem('fontPicker', '1');
 if (sessionStorage.getItem('fontPicker')) {
   // Load every option once so each button previews in its own font
+  const families = fontGroups.flatMap(g => g.options).filter(f => f.google).map(f => 'family=' + f.google);
   document.head.insertAdjacentHTML('beforeend',
-    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${headingFonts.filter(f => f.google).map(f => 'family=' + f.google).join('&')}&display=swap">`);
+    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${families.join('&')}&display=swap">`);
+
   const picker = document.createElement('div');
   picker.className = 'font-picker';
-  picker.innerHTML = `<p>Heading font</p>${headingFonts.map(f =>
-    `<button data-font="${f.name}" style="font-family:${f.css.replace(/"/g, "'")};font-weight:${f.weight}">${f.name}</button>`).join('')}
-    <small>Only you can see this. It follows you to every page.</small>`;
-  picker.addEventListener('click', e => e.target.dataset.font && useHeadingFont(e.target.dataset.font));
+  picker.innerHTML = fontGroups.map(g => `<p>${g.title}</p>${g.options.map(f => `
+    <button data-group="${g.key}" data-font="${f.name}" style="font-family:${f.css.replace(/"/g, "'")};font-weight:${f.weight || (f.vars && f.vars['--heading-weight']) || 400};font-style:${f.style || 'normal'}${f.scale ? `;font-size:${Math.max(15, Math.round(34 * f.scale))}px` : ''}">${f.name}</button>`).join('')}`).join('<hr>')
+    + '<small>Only you can see this. It follows you to every page.</small>';
+  picker.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) useFont(fontGroups.find(g => g.key === b.dataset.group), b.dataset.font);
+  });
   document.body.appendChild(picker);
-  useHeadingFont(localStorage.getItem('headingFont'));
+  fontGroups.forEach(g => useFont(g, localStorage.getItem(g.key)));
 }
