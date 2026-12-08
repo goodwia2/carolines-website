@@ -781,8 +781,11 @@ button.icon-btn { background: none; font: inherit; cursor: pointer; }
   text-transform: uppercase;
   border-bottom: 1px solid var(--line) !important;
 }
+.font-picker .is-local { display: none; }
+.font-picker.has-local .is-local { display: block; }
+.font-picker small.is-local { margin: 10px 0 4px; font-weight: 700; color: var(--ink-soft); }
 .font-picker.is-collapsed { width: auto; padding-bottom: 0; overflow: hidden; }
-.font-picker.is-collapsed > :not(.font-picker__toggle) { display: none; }
+.font-picker.is-collapsed > :not(.font-picker__toggle) { display: none !important; }
 .font-picker.is-collapsed .font-picker__toggle { margin-bottom: 0; border-bottom: 0 !important; gap: 16px; }
 .font-picker p { margin: 4px 0 8px; font-weight: 700; }
 .font-picker p + button { margin-top: 0; }

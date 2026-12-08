@@ -1,1 +1,5 @@
 .DS_Store
+
+# Fonts for local testing only (not licensed for the public site)
+.local-fonts/
+v2/local-fonts.css

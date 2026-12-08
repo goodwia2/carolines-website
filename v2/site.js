@@ -193,6 +193,9 @@ const fontGroups = [
       { name: 'Bricolage Grotesque', css: '"Bricolage Grotesque", sans-serif', google: 'Bricolage+Grotesque:opsz,wght@12..96,700', vars: { '--heading-weight': 700, '--heading-tracking': '-.03em' } },
       { name: 'Gloock', css: '"Gloock", serif', google: 'Gloock', vars: { '--heading-weight': 400, '--heading-tracking': '-.01em' } },
       { name: 'Young Serif', css: '"Young Serif", serif', google: 'Young+Serif', vars: { '--heading-weight': 400, '--heading-tracking': '-.02em' } },
+      // Your fonts: only on your Mac (v2/local-fonts.css), not licensed for the live site
+      ...['American Scribe', 'Hey Pencil', 'Modern Prestige', 'Herencia'].map(name =>
+        ({ name, css: `"${name}", cursive`, local: true, vars: { '--heading-weight': 400, '--heading-tracking': '0' } })),
     ],
     apply: f => ({ '--heading': f.css, ...f.vars }),
   },
@@ -209,6 +212,11 @@ const fontGroups = [
       { name: 'Cormorant italic', css: '"Cormorant Garamond", serif', google: 'Cormorant+Garamond:ital,wght@1,500', scale: .62, style: 'italic', weight: 500 },
       { name: 'Fraunces italic', css: '"Fraunces", serif', google: 'Fraunces:ital,opsz,wght@1,9..144,400', scale: .54, style: 'italic' },
       { name: 'Spaced capitals', css: 'var(--sans)', scale: .34, weight: 700, tracking: '.28em', caps: true },
+      // Your fonts: only on your Mac (v2/local-fonts.css), not licensed for the live site
+      { name: 'American Scribe', css: '"American Scribe", cursive', scale: .86, local: true },
+      { name: 'Hey Pencil', css: '"Hey Pencil", cursive', scale: .76, local: true },
+      { name: 'Modern Prestige', css: '"Modern Prestige", cursive', scale: .7, local: true },
+      { name: 'Herencia', css: '"Herencia", cursive', scale: .84, local: true },
     ],
     apply: f => ({
       '--logo-font': f.css, '--logo-scale': f.scale, '--logo-weight': f.weight || 400,
@@ -234,8 +242,9 @@ if (sessionStorage.getItem('fontPicker')) {
 
   const picker = document.createElement('div');
   picker.className = 'font-picker';
-  picker.innerHTML = '<button class="font-picker__toggle" aria-expanded="true">Fonts <span>Hide</span></button>' + fontGroups.map(g => `<p>${g.title}</p>${g.options.map(f => `
-    <button data-group="${g.key}" data-font="${f.name}" style="font-family:${f.css.replace(/"/g, "'")};font-weight:${f.weight || (f.vars && f.vars['--heading-weight']) || 400};font-style:${f.style || 'normal'}${f.scale ? `;font-size:${Math.max(15, Math.round(34 * f.scale))}px` : ''}">${f.name}</button>`).join('')}`).join('<hr>')
+  picker.innerHTML = '<button class="font-picker__toggle" aria-expanded="true">Fonts <span>Hide</span></button>' + fontGroups.map(g => `<p>${g.title}</p>${g.options.map((f, i, all) => `
+    ${f.local && !all[i - 1].local ? '<small class="is-local">Your fonts (only on your Mac)</small>' : ''}
+    <button${f.local ? ' class="is-local"' : ''} data-group="${g.key}" data-font="${f.name}" style="font-family:${f.css.replace(/"/g, "'")};font-weight:${f.weight || (f.vars && f.vars['--heading-weight']) || 400};font-style:${f.style || 'normal'}${f.scale ? `;font-size:${Math.max(15, Math.round(34 * f.scale))}px` : ''}">${f.name}</button>`).join('')}`).join('<hr>')
     + '<small>Only you can see this. It follows you to every page.</small>';
   picker.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -251,6 +260,14 @@ if (sessionStorage.getItem('fontPicker')) {
     sessionStorage.setItem('fontPickerCollapsed', on ? '1' : '');
   };
   document.body.appendChild(picker);
+
+  // Your own font files only exist on your Mac, so only show them if they load
+  const local = document.createElement('link');
+  local.rel = 'stylesheet';
+  local.href = 'local-fonts.css';
+  local.onload = () => picker.classList.add('has-local');
+  document.head.appendChild(local);
+
   setCollapsed(!!sessionStorage.getItem('fontPickerCollapsed'));
   fontGroups.forEach(g => useFont(g, localStorage.getItem(g.key)));
 }
