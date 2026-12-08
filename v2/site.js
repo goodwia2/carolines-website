@@ -234,13 +234,23 @@ if (sessionStorage.getItem('fontPicker')) {
 
   const picker = document.createElement('div');
   picker.className = 'font-picker';
-  picker.innerHTML = fontGroups.map(g => `<p>${g.title}</p>${g.options.map(f => `
+  picker.innerHTML = '<button class="font-picker__toggle" aria-expanded="true">Fonts <span>Hide</span></button>' + fontGroups.map(g => `<p>${g.title}</p>${g.options.map(f => `
     <button data-group="${g.key}" data-font="${f.name}" style="font-family:${f.css.replace(/"/g, "'")};font-weight:${f.weight || (f.vars && f.vars['--heading-weight']) || 400};font-style:${f.style || 'normal'}${f.scale ? `;font-size:${Math.max(15, Math.round(34 * f.scale))}px` : ''}">${f.name}</button>`).join('')}`).join('<hr>')
     + '<small>Only you can see this. It follows you to every page.</small>';
   picker.addEventListener('click', e => {
     const b = e.target.closest('button');
-    if (b) useFont(fontGroups.find(g => g.key === b.dataset.group), b.dataset.font);
+    if (!b) return;
+    if (b.classList.contains('font-picker__toggle')) return setCollapsed(!picker.classList.contains('is-collapsed'));
+    useFont(fontGroups.find(g => g.key === b.dataset.group), b.dataset.font);
   });
+  // Tuck the picker away to see the whole page; remembered across pages
+  const setCollapsed = on => {
+    picker.classList.toggle('is-collapsed', on);
+    picker.querySelector('.font-picker__toggle').setAttribute('aria-expanded', !on);
+    picker.querySelector('.font-picker__toggle span').textContent = on ? 'Show' : 'Hide';
+    sessionStorage.setItem('fontPickerCollapsed', on ? '1' : '');
+  };
   document.body.appendChild(picker);
+  setCollapsed(!!sessionStorage.getItem('fontPickerCollapsed'));
   fontGroups.forEach(g => useFont(g, localStorage.getItem(g.key)));
 }
