@@ -16,8 +16,8 @@
 
 const ARTIST = "Caroline Sleigh";
 const INSTAGRAM = "https://www.instagram.com/carolinesleighpaintings/";
-// Add an email here to make "Enquire" open an email instead of Instagram
-const CONTACT_EMAIL = "";
+// Shown on the Contact page; "Enquire" links use it too
+const CONTACT_EMAIL = "carolinesleigh@gmail.com";
 
 const artworks = [
   {

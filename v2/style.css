@@ -537,11 +537,100 @@ button.icon-btn { background: none; font: inherit; cursor: pointer; }
 .rail .card__frame img { height: clamp(180px, 22vw, 300px); width: auto; }
 
 /* Headings all share one font (see --heading at the top) */
-.intro h1, .section__head h2, .enquire h2, .page-head h1, .info h1, .enquiry h2 {
+.intro h1, .section__head h2, .enquire h2, .page-head h1, .info h1, .enquiry h2,
+.about__quote, .influences h3, .contact__card h2 {
   font-family: var(--heading);
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
 }
+
+/* ---------- About ---------- */
+.page-head__lede {
+  max-width: 60ch;
+  margin-top: 28px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: var(--ink-soft);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: start;
+  padding: clamp(48px, 6vw, 96px) var(--pad) 0;
+}
+
+.about__text { display: grid; gap: 22px; max-width: 62ch; font-size: clamp(17px, 1.3vw, 19px); }
+.about__text .link-arrow { justify-self: start; margin-top: 12px; }
+
+.about__quote {
+  margin-bottom: 12px;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.12;
+}
+
+.about__image { margin: 0; position: sticky; top: calc(var(--header) + 32px); }
+.about__image figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
+
+.influences__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.influences__list li { padding-top: 20px; border-top: 2px solid var(--ink); }
+.influences h3 { margin-bottom: 10px; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; }
+.influences p { color: var(--ink-soft); }
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  padding: clamp(48px, 6vw, 88px) var(--pad) clamp(24px, 4vw, 56px);
+}
+
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(28px, 3vw, 40px);
+  background: var(--paper);
+}
+
+.contact__card h2 { font-size: clamp(26px, 2.2vw, 34px); line-height: 1.1; }
+.contact__card > p:not(.eyebrow) { color: var(--ink-soft); flex: 1; }
+
+.contact__email {
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 700;
+  border-bottom: 2px solid currentColor;
+  word-break: break-all;
+}
+.contact__email:hover { opacity: .7; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 200;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 12px 40px rgba(0, 30, 60, .25);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity .3s, transform .3s var(--ease);
+}
+.toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- Enquiry form (slides in from the right) ---------- */
 .enquiry {
@@ -557,9 +646,16 @@ button.icon-btn { background: none; font: inherit; cursor: pointer; }
   box-shadow: -20px 0 60px rgba(0, 30, 60, .18);
 }
 
-.enquiry[open] { animation: slide-in .45s var(--ease); }
-@keyframes slide-in { from { transform: translateX(40px); opacity: 0; } }
-.enquiry::backdrop { background: rgba(0, 30, 60, .35); backdrop-filter: blur(3px); }
+/* Slides in from the right edge, and back out again on close */
+.enquiry[open] { animation: slide-in .8s var(--ease) both; }
+.enquiry.is-closing { animation: slide-out .65s cubic-bezier(.6, 0, .8, .3) both; }
+@keyframes slide-in { from { transform: translateX(100%); } }
+@keyframes slide-out { to { transform: translateX(100%); } }
+
+.enquiry::backdrop { background: rgba(0, 30, 60, .35); backdrop-filter: blur(3px); animation: fade-in .8s ease both; }
+.enquiry.is-closing::backdrop { animation: fade-out .65s ease both; }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
 
 .enquiry__inner { padding: 28px clamp(20px, 4vw, 44px) 40px; }
 
@@ -707,6 +803,10 @@ button.icon-btn { background: none; font: inherit; cursor: pointer; }
   .masonry { columns: 2; }
   .artwork { grid-template-columns: minmax(0, 1fr); }
   .info { position: static; max-width: 560px; }
+  .about { grid-template-columns: 1fr; }
+  .about__image { position: static; max-width: 560px; }
+  .influences__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact { grid-template-columns: 1fr; }
   .stage { min-height: 0; }
 }
 
@@ -723,6 +823,7 @@ button.icon-btn { background: none; font: inherit; cursor: pointer; }
   .section__head { flex-direction: column; align-items: start; }
   .enquire { grid-template-columns: 1fr; }
   .form__row { grid-template-columns: 1fr; }
+  .influences__list { grid-template-columns: 1fr; }
   .rail-controls .icon-btn { display: none; }
   .masonry { column-gap: 14px; }
   .card__caption { flex-direction: column; gap: 2px; font-size: 13px; }

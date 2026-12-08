@@ -144,9 +144,29 @@ function openEnquiry(art) {
   enquiry.showModal();
 }
 
+// Play the slide-out before actually closing
+function closeEnquiry() {
+  if (!enquiry.open || enquiry.classList.contains('is-closing')) return;
+  let timer;
+  const done = e => { if (!e || e.animationName === 'slide-out') finish(); };
+  const finish = () => {
+    clearTimeout(timer);
+    enquiry.removeEventListener('animationend', done);
+    enquiry.classList.remove('is-closing');
+    enquiry.close();
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+  enquiry.classList.add('is-closing');
+  enquiry.addEventListener('animationend', done);
+  timer = setTimeout(finish, 900);   // backup in case the animation never reports finishing
+}
+
 enquiry.addEventListener('click', e => {
-  if (e.target === enquiry || e.target.closest('[data-close]')) enquiry.close();
+  if (e.target === enquiry || e.target.closest('[data-close]')) closeEnquiry();
 });
+
+// Esc key: slide out too, instead of vanishing
+enquiry.addEventListener('cancel', e => { e.preventDefault(); closeEnquiry(); });
 
 // Any link or button marked data-enquire opens the form (data-enquire="<painting id>" to preselect one)
 document.addEventListener('click', e => {
