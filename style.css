@@ -407,7 +407,7 @@ h1, h2, h3, p { margin: 0; }
   right: 0;
   top: 420px;
   width: min(62vw, 900px);
-  opacity: .28;
+  opacity: .5;   /* with the image's own 70% this matches the Figma (about 35%) */
 }
 
 .masonry {
