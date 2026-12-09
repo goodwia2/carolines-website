@@ -12,7 +12,7 @@
 //  medium:     e.g. "Acrylic on canvas"; leave "" to hide it
 //  season:     "Spring", "Summer", "Autumn" or "Winter"
 //  painted:    date painted, written year-month-day, e.g. "2025-10-12"
-//  price:      in AUD, no $ sign
+//  price:      in NZD, no $ sign
 //  spotlight:  1, 2 or 3 shows it on the home page in that order
 //              (and under "Spotlight paintings")
 //  sold:       true moves it to "Archive" and hides the price

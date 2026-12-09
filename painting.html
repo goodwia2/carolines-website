@@ -63,7 +63,7 @@
       ['Size', size(art) && `${size(art)} · ${inches(art.height)} × ${inches(art.width)} in`],
       ['Year', art.year],
       ['Season', art.season],
-      ['Painted', art.painted && new Date(art.painted + 'T12:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })],
+      ['Painted', art.painted && new Date(art.painted + 'T12:00').toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' })],
       ['Frame', art.frame],
     ].filter(([, value]) => value);
 
@@ -100,7 +100,7 @@
         ${art.sold
           ? `<p class="price">Sold</p>
              <a class="button" href="${enquireLink(art)}" data-enquire="${art.id}">Ask about similar work</a>`
-          : `<p class="price">$${art.price.toLocaleString('en-AU')} <small>AUD</small></p>
+          : `<p class="price">$${art.price.toLocaleString('en-NZ')} <small>NZD</small></p>
              <a class="button" href="${enquireLink(art)}" data-enquire="${art.id}">Enquire to purchase</a>`}
         <a class="button button--ghost" href="paintings.html">Back to all paintings</a>
       </aside>`;

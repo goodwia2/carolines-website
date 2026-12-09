@@ -8,7 +8,7 @@ const inches = cm => (cm / 2.54).toFixed(1).replace(/\.0$/, '');
 
 const size = a => a.width && a.height ? `${a.height} × ${a.width} cm` : '';
 
-const price = a => a.sold ? 'Sold' : `$${a.price.toLocaleString('en-AU')}`;
+const price = a => a.sold ? 'Sold' : `$${a.price.toLocaleString('en-NZ')}`;
 
 const enquireLink = a => CONTACT_EMAIL
   ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(a ? `Enquiry: ${a.title}` : 'Painting enquiry')}`
@@ -72,7 +72,7 @@ function openEnquiry(art) {
       ${art ? `
         <div class="enquiry__piece">
           <img src="${img(art)}" alt="">
-          <div><strong>${art.title}</strong><span>${art.sold ? 'Sold' : `${price(art)} AUD`}${size(art) ? ` · ${size(art)}` : ''}</span></div>
+          <div><strong>${art.title}</strong><span>${art.sold ? 'Sold' : `${price(art)} NZD`}${size(art) ? ` · ${size(art)}` : ''}</span></div>
         </div>` : ''}
 
       <form class="form">
