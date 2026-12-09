@@ -64,6 +64,7 @@
       ['Year', art.year],
       ['Season', art.season],
       ['Painted', art.painted && new Date(art.painted + 'T12:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })],
+      ['Frame', art.frame],
     ].filter(([, value]) => value);
 
     document.title = `${art.title} · Caroline Sleigh`;
@@ -90,6 +91,7 @@
         <a class="info__artist" href="paintings.html">${ARTIST}</a>
         <h1>${art.title}</h1>
         ${art.year ? `<p class="info__year">${art.year}</p>` : ''}
+        ${art.about ? `<p class="info__about">${art.about}</p>` : ''}
 
         <dl class="details">
           ${details.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}

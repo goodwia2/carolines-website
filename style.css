@@ -508,6 +508,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .info__year { color: var(--ink-soft); }
+.info__about { margin-top: 14px; color: var(--ink-soft); line-height: 1.55; }
 
 .details {
   margin: 28px 0;
